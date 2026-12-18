@@ -37,6 +37,8 @@ const SOURCE_STYLE: Record<BuiltInSourceId, { tag: string; color: string }> = {
   "tpb-movies": { tag: "TPB", color: "#5fd0c5" },
   "tpb-tv": { tag: "TPB", color: "#5fd0c5" },
   "tpb-software": { tag: "TPB", color: "#5fd0c5" },
+  "nnmclub-movies": { tag: "NNM", color: "#ff7eb6" },
+  "nnmclub-tv": { tag: "NNM", color: "#ff7eb6" },
   "rutor-movies": { tag: "RT", color: "#f4a26b" },
   "rutor-tv": { tag: "RT", color: "#f4a26b" },
   "rutor-software": { tag: "RT", color: "#f4a26b" },

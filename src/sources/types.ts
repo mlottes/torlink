@@ -7,6 +7,8 @@ export type BuiltInSourceId =
   | "tpb-movies"
   | "tpb-tv"
   | "tpb-software"
+  | "nnmclub-movies"
+  | "nnmclub-tv"
   | "bittorrented"
   | "rutor-movies"
   | "rutor-tv"

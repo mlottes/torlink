@@ -45,8 +45,8 @@ A short, hand-picked list of trusted sources:
 | Category | Sources |
 | --- | --- |
 | Games | FitGirl |
-| Movies | YTS, The Pirate Bay, BitTorrented, RuTor |
-| TV | EZTV, The Pirate Bay, BitTorrented, RuTor |
+| Movies | YTS, The Pirate Bay, BitTorrented, RuTor, NNMClub |
+| TV | EZTV, The Pirate Bay, BitTorrented, RuTor, NNMClub |
 | Anime | Nyaa, SubsPlease |
 | Software | RuTor, The Pirate Bay, Nyaa |
 

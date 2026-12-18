@@ -1,6 +1,7 @@
 import { bittorrented } from "./bittorrented";
 import { eztv } from "./eztv";
 import { fitgirl } from "./fitgirl";
+import { nnmclubMovies, nnmclubTv } from "./nnmclub";
 import { nyaa, nyaaSoftware } from "./nyaa";
 import { subsplease } from "./subsplease";
 import { tpbMovies, tpbSoftware, tpbTv } from "./piratebay";
@@ -13,9 +14,11 @@ const BUILT_IN: readonly Source[] = [
   yts,
   tpbMovies,
   rutorMovies,
+  nnmclubMovies,
   eztv,
   tpbTv,
   rutorTv,
+  nnmclubTv,
   nyaa,
   subsplease,
   rutorSoftware,
