@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { tpbMovies } from "./piratebay";
+import { tpbMovies, tpbSoftware } from "./piratebay";
 import { fetchResilient } from "../util/net";
 
 vi.mock("../util/net", async (importOriginal) => {
@@ -71,5 +71,45 @@ describe("apibay sentinel retry", () => {
     await tpbMovies.search("");
     expect(mockFetch).toHaveBeenCalledTimes(1);
     expect(askedUrl(0)).toContain("/precompiled/");
+  });
+});
+
+describe("tpb-software", () => {
+  const softwareRow = (category: string, name: string, hash: string) => ({
+    ...movieRow,
+    category,
+    name,
+    info_hash: hash,
+  });
+
+  it("feeds Software only", () => {
+    expect(tpbSoftware.id).toBe("tpb-software");
+    expect(tpbSoftware.label).toBe("TPB");
+    expect(tpbSoftware.groups).toEqual(["Software"]);
+    expect(tpbSoftware.reportsHealth).toBe(true);
+  });
+
+  it("keeps Applications rows and drops the rest, tagged tpb-software", async () => {
+    mockFetch.mockResolvedValueOnce(
+      page([
+        softwareRow("301", "Wibble Editor 1.0 Windows", "b".repeat(40)),
+        softwareRow("207", "Wibble The Movie 2026", "c".repeat(40)),
+        softwareRow("399", "Wibble Tools Other OS", "d".repeat(40)),
+      ]),
+    );
+    const results = await tpbSoftware.search("wibble");
+    expect(results.map((r) => r.name)).toEqual([
+      "Wibble Editor 1.0 Windows",
+      "Wibble Tools Other OS",
+    ]);
+    expect(results.map((r) => r.source)).toEqual(["tpb-software", "tpb-software"]);
+  });
+
+  it("browses the Applications top-100 feed for an empty query", async () => {
+    mockFetch.mockResolvedValueOnce(
+      page([softwareRow("302", "Wibble Editor 1.0 Mac", "e".repeat(40))]),
+    );
+    expect(await tpbSoftware.search("")).toHaveLength(1);
+    expect(askedUrl(0)).toBe("https://apibay.org/precompiled/data_top100_300.json");
   });
 });

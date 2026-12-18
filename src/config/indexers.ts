@@ -23,7 +23,12 @@ const GROUPS: Record<string, SourceGroup> = {
   movies: "Movies",
   tv: "TV",
   anime: "Anime",
+  software: "Software",
 };
+
+// The accepted names, spelled out in the "unknown category" explanation.
+// Derived from GROUPS so the message can never disagree with what parses.
+const CATEGORY_NAMES = Object.keys(GROUPS).join(", ");
 
 export interface ParsedIndexers {
   sources: Source[];
@@ -43,7 +48,7 @@ function categoriesOf(raw: unknown): SourceGroup[] | string {
   const groups: SourceGroup[] = [];
   for (const c of raw) {
     const group = typeof c === "string" ? GROUPS[c.trim().toLowerCase()] : undefined;
-    if (!group) return `unknown category ${JSON.stringify(c)} (games, movies, tv, anime)`;
+    if (!group) return `unknown category ${JSON.stringify(c)} (${CATEGORY_NAMES})`;
     if (!groups.includes(group)) groups.push(group);
   }
   return groups;

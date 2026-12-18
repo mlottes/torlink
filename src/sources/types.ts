@@ -6,9 +6,12 @@ export type BuiltInSourceId =
   | "subsplease"
   | "tpb-movies"
   | "tpb-tv"
+  | "tpb-software"
   | "bittorrented"
   | "rutor-movies"
-  | "rutor-tv";
+  | "rutor-tv"
+  | "rutor-software"
+  | "nyaa-software";
 
 // An indexer the user added in config.json is a source with an id of its own,
 // built from the name they gave it (see config/indexers.ts), so an id is a
@@ -21,7 +24,14 @@ export const CUSTOM_SOURCE_PREFIX = "custom:";
 // No info hash starts like this, so the two are never mistaken for each other.
 export const LINK_KEY = "link:";
 
-export type SourceGroup = "Games" | "Movies" | "TV" | "Anime";
+// Every sidebar group, in tab order. The tuple is the single source for both
+// the runtime list (the registry reads it) and the SourceGroup union below.
+export const SOURCE_GROUPS = ["Games", "Movies", "TV", "Anime", "Software"] as const;
+
+export type SourceGroup = (typeof SOURCE_GROUPS)[number];
+
+// A group's name as the CLI and config spell it, lower-cased ("tv", "software").
+export type SourceGroupKey = Lowercase<SourceGroup>;
 
 export interface TorrentResult {
   infoHash: string;

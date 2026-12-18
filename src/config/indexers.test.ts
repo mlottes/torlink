@@ -43,6 +43,14 @@ describe("parseIndexers", () => {
     });
   });
 
+  it("reads the software category as the Software tab", () => {
+    const { sources, problems } = parseIndexers([
+      { name: "Soft", url: URL_OK, categories: ["software"] },
+    ]);
+    expect(problems).toEqual([]);
+    expect(sources[0]!.groups).toEqual(["Software"]);
+  });
+
   it("leaves a source with no categories under All only", () => {
     const { sources } = parseIndexers([{ name: "mine", url: URL_OK }]);
     expect(sources[0]!.groups).toBeUndefined();
@@ -63,7 +71,7 @@ describe("parseIndexers", () => {
       'indexer "ok" skipped: its name is already used above',
       'indexer "plain" skipped: its url has no {query}',
       'indexer "ftp" skipped: it needs a "url" starting with http:// or https://',
-      'indexer "typo" skipped: unknown category "music" (games, movies, tv, anime)',
+      'indexer "typo" skipped: unknown category "music" (games, movies, tv, anime, software)',
       'indexer #6 skipped: it needs a "name" with a letter or digit in it',
       'indexer #7 skipped: it needs a "name" with a letter or digit in it',
     ]);

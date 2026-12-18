@@ -2,9 +2,11 @@ import { isIPv6 } from "node:net";
 import { isInfoHash } from "../sources/magnet";
 import { parseDuration } from "../util/duration";
 import { validPort, type NetworkOptions } from "../download/network";
+import type { SourceGroupKey } from "../sources/types";
 import { isHelpTopic, type HelpTopic } from "./help";
 
-export type SearchCategory = "games" | "movies" | "tv" | "anime";
+// The headless category names are the sidebar groups, lower-cased.
+export type SearchCategory = SourceGroupKey;
 
 export type CliCommand =
   | { kind: "version" }
@@ -224,7 +226,8 @@ function parseCommand(argv: string[]): CliCommand {
       category === "games" ||
       category === "movies" ||
       category === "tv" ||
-      category === "anime"
+      category === "anime" ||
+      category === "software"
     ) {
       return { kind: "search", query, category, timeoutMs };
     }

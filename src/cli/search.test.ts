@@ -81,6 +81,20 @@ describe("runSearch", () => {
     ]);
   });
 
+  it("selects only the Software sources for the software category", async () => {
+    searchMock.mockResolvedValue([]);
+
+    const execution = await runSearch({ query: "wibble editor", category: "software" });
+    const softwareSourceIds = sourcesByGroup()
+      .find(({ group }) => group === "Software")!
+      .sources.map(({ id }) => id);
+
+    expect(softwareSourceIds).toEqual(["rutor-software", "tpb-software", "nyaa-software"]);
+    expect(searchMock.mock.calls.map(([source]) => source.id)).toEqual(softwareSourceIds);
+    expect(execution.document.category).toBe("software");
+    expect(execution.exitCode).toBe(0);
+  });
+
   it("prints a row added through its .torrent with its link and no made-up hash", async () => {
     const linked = (key: string, seeders: number): TorrentResult => ({
       ...result(key, seeders, 100, "yts"),

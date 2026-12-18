@@ -36,8 +36,11 @@ const SOURCE_STYLE: Record<BuiltInSourceId, { tag: string; color: string }> = {
   subsplease: { tag: "SUB", color: "#b9a7e6" },
   "tpb-movies": { tag: "TPB", color: "#5fd0c5" },
   "tpb-tv": { tag: "TPB", color: "#5fd0c5" },
+  "tpb-software": { tag: "TPB", color: "#5fd0c5" },
   "rutor-movies": { tag: "RT", color: "#f4a26b" },
   "rutor-tv": { tag: "RT", color: "#f4a26b" },
+  "rutor-software": { tag: "RT", color: "#f4a26b" },
+  "nyaa-software": { tag: "NYAA", color: COLOR.bright },
   bittorrented: { tag: "BT", color: "#7db8f0" },
 };
 

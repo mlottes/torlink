@@ -1,5 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { rutorMovies, rutorTv, parseRutorPage, rutorPath, RUTOR_CATEGORIES } from "./rutor";
+import {
+  rutorMovies,
+  rutorSoftware,
+  rutorTv,
+  parseRutorPage,
+  rutorPath,
+  RUTOR_CATEGORIES,
+} from "./rutor";
 import { fetchResilient, HttpError } from "../util/net";
 
 vi.mock("../util/net", async (importOriginal) => {
@@ -178,14 +185,15 @@ describe("RUTOR_CATEGORIES", () => {
       { id: 6, group: "TV" },
       { id: 10, group: "Anime" },
       { id: 8, group: "Games" },
+      { id: 9, group: "Software" },
     ]);
   });
 
-  it("keeps Software mapped to no group until the sidebar gains one", () => {
+  it("maps Software to the Software group", () => {
     expect(RUTOR_CATEGORIES.find((c) => c.name === "Software")).toEqual({
       id: 9,
       name: "Software",
-      group: null,
+      group: "Software",
     });
   });
 });
@@ -222,6 +230,11 @@ describe("rutor sources", () => {
     expect(rutorTv.label).toBe("RuTor");
     expect(rutorTv.groups).toEqual(["TV"]);
     expect(rutorTv.reportsHealth).toBe(true);
+
+    expect(rutorSoftware.id).toBe("rutor-software");
+    expect(rutorSoftware.label).toBe("RuTor");
+    expect(rutorSoftware.groups).toEqual(["Software"]);
+    expect(rutorSoftware.reportsHealth).toBe(true);
   });
 
   it("asks the first host for each Movies category and tags its rows rutor-movies", async () => {
@@ -245,13 +258,22 @@ describe("rutor sources", () => {
     );
   });
 
+  it("asks the first host for category 9 only and tags its rows rutor-software", async () => {
+    serve(() => okPage(page([ROW_FOUR_CELL])));
+    const results = await rutorSoftware.search("flimberwump");
+    expect(results.map((r) => r.source)).toEqual(["rutor-software"]);
+    expect(askedUrls()).toEqual(["https://rutor.info/search/0/9/100/2/flimberwump/"]);
+  });
+
   it("browses each mapped category for an empty query", async () => {
     serve(() => okPage(page([])));
     expect(await rutorMovies.search("")).toEqual([]);
     expect(await rutorTv.search("")).toEqual([]);
+    expect(await rutorSoftware.search("")).toEqual([]);
     expect(askedUrls()).toEqual([
       ...MOVIE_ORDER.map((cat) => `https://rutor.info/browse/0/${cat}/0/0`),
       ...TV_ORDER.map((cat) => `https://rutor.info/browse/0/${cat}/0/0`),
+      "https://rutor.info/browse/0/9/0/0",
     ]);
   });
 

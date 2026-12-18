@@ -3,11 +3,11 @@ import type { Config } from "../config/config";
 import type { DownloadQueue } from "../download/queue";
 import type { HistoryItem } from "../download/history";
 import type { QueueItem, SeedItem } from "../download/types";
-import type { SourceGroup, SourceId } from "../sources/types";
+import type { SourceGroup, SourceGroupKey, SourceId } from "../sources/types";
 
 export type View = "splash" | "browser";
 
-export type Category = "all" | "games" | "movies" | "tv" | "anime";
+export type Category = "all" | SourceGroupKey;
 
 export type Section = Category | "downloads" | "seeding";
 
@@ -17,6 +17,7 @@ export const CATEGORIES: { key: Category; label: string; group?: SourceGroup }[]
   { key: "movies", label: "Movies", group: "Movies" },
   { key: "tv", label: "TV", group: "TV" },
   { key: "anime", label: "Anime", group: "Anime" },
+  { key: "software", label: "Software", group: "Software" },
 ];
 
 export type Region = "sidebar" | "content" | "help";

@@ -1,12 +1,12 @@
 import { bittorrented } from "./bittorrented";
 import { eztv } from "./eztv";
 import { fitgirl } from "./fitgirl";
-import { nyaa } from "./nyaa";
+import { nyaa, nyaaSoftware } from "./nyaa";
 import { subsplease } from "./subsplease";
-import { tpbMovies, tpbTv } from "./piratebay";
-import { rutorMovies, rutorTv } from "./rutor";
+import { tpbMovies, tpbSoftware, tpbTv } from "./piratebay";
+import { rutorMovies, rutorSoftware, rutorTv } from "./rutor";
 import { yts } from "./yts";
-import type { Source, SourceGroup, SourceId } from "./types";
+import { SOURCE_GROUPS, type Source, type SourceGroup, type SourceId } from "./types";
 
 const BUILT_IN: readonly Source[] = [
   fitgirl,
@@ -18,6 +18,9 @@ const BUILT_IN: readonly Source[] = [
   rutorTv,
   nyaa,
   subsplease,
+  rutorSoftware,
+  tpbSoftware,
+  nyaaSoftware,
   bittorrented,
 ];
 
@@ -39,10 +42,8 @@ export function getSource(id: SourceId): Source {
   return SOURCES.find((s) => s.id === id) ?? DEFAULT_SOURCE;
 }
 
-const GROUP_ORDER: readonly SourceGroup[] = ["Games", "Movies", "TV", "Anime"];
-
 export function sourcesByGroup(): { group: SourceGroup; sources: Source[] }[] {
-  return GROUP_ORDER.map((group) => ({
+  return SOURCE_GROUPS.map((group) => ({
     group,
     sources: SOURCES.filter((s) => s.groups?.includes(group)),
   })).filter((g) => g.sources.length > 0);

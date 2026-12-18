@@ -68,6 +68,11 @@ describe("parseCliArgs", () => {
       query: "ubuntu",
       category: "games",
     });
+    expect(parseCliArgs(["search", "wibble editor", "--category", "software"])).toEqual({
+      kind: "search",
+      query: "wibble editor",
+      category: "software",
+    });
   });
   it("parses a headless search --timeout in the --seed-time grammar", () => {
     expect(parseCliArgs(["search", "ubuntu", "--timeout", "30s"])).toEqual({

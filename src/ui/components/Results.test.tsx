@@ -443,6 +443,31 @@ describe("Results with an indexer the user added", () => {
   });
 });
 
+describe("Results in the Software tab", () => {
+  it("shows a software row there and in no other tab", async () => {
+    const row: TorrentResult = { ...t("s1", "wibble editor 1.0"), source: "tpb-software" };
+
+    searchState.current = settled([row]);
+    ui = renderUI(
+      <StoreContext.Provider value={makeTestStore({ query: "wibble editor", section: "software" })}>
+        <Results />
+      </StoreContext.Provider>,
+    );
+    await vi.waitFor(() => expect(ui!.frame()).toContain("wibble editor 1.0"));
+    ui.unmount();
+    ui = null;
+
+    searchState.current = settled([row]);
+    ui = renderUI(
+      <StoreContext.Provider value={makeTestStore({ query: "wibble editor", section: "movies" })}>
+        <Results />
+      </StoreContext.Provider>,
+    );
+    await vi.waitFor(() => expect(ui!.frame()).toContain("No movies results yet"));
+    expect(ui.frame()).not.toContain("wibble editor 1.0");
+  });
+});
+
 describe("Results with a row added through its .torrent file", () => {
   const LINK = "https://index.example/dl/1?key=s3cret";
   const rows: TorrentResult[] = [

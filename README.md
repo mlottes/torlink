@@ -48,8 +48,9 @@ A short, hand-picked list of trusted sources:
 | Movies | YTS, The Pirate Bay, BitTorrented, RuTor |
 | TV | EZTV, The Pirate Bay, BitTorrented, RuTor |
 | Anime | Nyaa, SubsPlease |
+| Software | RuTor, The Pirate Bay, Nyaa |
 
-Games are the only category that can run code, so they come from FitGirl alone, a repacker with a long, trusted track record; everything else is plain video and subtitles. If a source is down, the search carries on without it, and torlink tells you which one is offline.
+Games and Software are the categories that can run code. Games come from FitGirl alone, a repacker with a long, trusted track record; Software comes from the general indexes above, with no repacker's curation. Everything else is plain video and subtitles. If a source is down, the search carries on without it, and torlink tells you which one is offline.
 
 You can add your own indexers too. Point torlink at any search that answers with a feed, and its results show up beside the built-in sources, tagged with the name you gave it. `torlnk help config` shows how.
 
@@ -59,7 +60,7 @@ Indexers go in torlink's `config.json`. So does `"corners": "square"`, if you'd 
 
 torlink also runs without the TUI, for servers and seedboxes:
 
-    torlnk search "<query>" [--category games|movies|tv|anime]
+    torlnk search "<query>" [--category games|movies|tv|anime|software]
                             print one JSON document of merged search results
     torlnk seed <path>    share files you already have
     torlnk watch <dir>    download anything dropped into a folder

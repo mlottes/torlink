@@ -6,9 +6,13 @@ const API = "https://apibay.org";
 
 const MOVIE_CATS = new Set([201, 202, 207, 209]);
 const TV_CATS = new Set([205, 208]);
+// The Applications subtree: 300 itself, Windows, Mac, UNIX, Handheld, iOS,
+// Android and Other OS (399).
+const SOFTWARE_CATS = new Set([300, 301, 302, 303, 304, 305, 306, 399]);
 
 const TOP_MOVIES = `${API}/precompiled/data_top100_207.json`;
 const TOP_TV = `${API}/precompiled/data_top100_208.json`;
+const TOP_SOFTWARE = `${API}/precompiled/data_top100_300.json`;
 
 interface ApibayItem {
   id?: string;
@@ -70,7 +74,7 @@ async function searchItems(q: string, opts: SearchOptions): Promise<ApibayItem[]
 
 async function search(
   query: string,
-  cats: Set<number>,
+  cats: ReadonlySet<number>,
   browseUrl: string,
   source: SourceId,
   opts: SearchOptions,
@@ -102,4 +106,13 @@ export const tpbTv: Source = {
   homepage: "https://thepiratebay.org",
   reportsHealth: true,
   search: (query, opts = {}) => search(query, TV_CATS, TOP_TV, "tpb-tv", opts),
+};
+
+export const tpbSoftware: Source = {
+  id: "tpb-software",
+  label: "TPB",
+  groups: ["Software"],
+  homepage: "https://thepiratebay.org",
+  reportsHealth: true,
+  search: (query, opts = {}) => search(query, SOFTWARE_CATS, TOP_SOFTWARE, "tpb-software", opts),
 };

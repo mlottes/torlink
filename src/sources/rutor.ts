@@ -7,15 +7,16 @@ import type { SearchOptions, Source, SourceGroup, SourceId, TorrentResult } from
 // RuTor (rutor.info, with rutor.is as its mirror) is a general index with a
 // public HTML search: no login, no API. Its own categories are mapped to
 // English names and the torlink sidebar groups below, and the full list is
-// maintained even though only two source objects search it today. Like The
+// maintained even though only three source objects search it today. Like The
 // Pirate Bay, RuTor is split by sidebar group: the Movies source searches the
 // categories mapped to Movies and tags its rows "rutor-movies", the TV source
-// does the same with "rutor-tv", so a movie release stays in the Movies tab
-// and a series release in TV (and a headless --category search asks for one
+// does the same with "rutor-tv", and the Software source with "rutor-software",
+// so a movie release stays in the Movies tab, a series release in TV and a
+// software release in Software (and a headless --category search asks for one
 // group only). Categories mapped to no fed group — Games and Anime, which
-// stay with FitGirl and their dedicated sources, Software until the sidebar
-// gains one, and the rest — are never searched. One title's releases can sit
-// in several categories, so each source asks each of its categories in turn.
+// stay with FitGirl and their dedicated sources, and the rest — are never
+// searched. One title's releases can sit in several categories, so each
+// source asks each of its categories in turn.
 // Every row carries a magnet link holding the site's own trackers, and real
 // swarm counts, so reportsHealth is true.
 const HOSTS = ["rutor.info", "rutor.is"];
@@ -42,7 +43,7 @@ export const RUTOR_CATEGORIES: readonly RutorCategory[] = [
   { id: 10, name: "Anime", group: "Anime" },
   { id: 2, name: "Music", group: null },
   { id: 8, name: "Games", group: "Games" },
-  { id: 9, name: "Software", group: null },
+  { id: 9, name: "Software", group: "Software" },
   { id: 13, name: "Sports & Health", group: null },
   { id: 15, name: "Humor", group: null },
   { id: 14, name: "Home & Living", group: null },
@@ -52,14 +53,15 @@ export const RUTOR_CATEGORIES: readonly RutorCategory[] = [
 ];
 
 // The categories each RuTor source searches: those mapped to its sidebar
-// group. The rest of the list above is maintained for the day a group gains
-// a tab (Software is the obvious next one).
+// group. The rest of the list above is maintained even though no source
+// searches it today, for the day a group gains a tab.
 function categoriesForGroup(group: SourceGroup): readonly RutorCategory[] {
   return RUTOR_CATEGORIES.filter((c) => c.group === group);
 }
 
 const MOVIE_CATEGORIES = categoriesForGroup("Movies");
 const TV_CATEGORIES = categoriesForGroup("TV");
+const SOFTWARE_CATEGORIES = categoriesForGroup("Software");
 
 // /search/{page}/{category}/{method}{field}0/{sort}/{query}: page 0, one
 // mapped category, method 1 (every word of the query) in field 0 (the title
@@ -257,4 +259,14 @@ export const rutorTv: Source = {
   homepage: "https://rutor.info",
   reportsHealth: true,
   search: (query, opts = {}) => searchInCategories(query, TV_CATEGORIES, "rutor-tv", opts),
+};
+
+export const rutorSoftware: Source = {
+  id: "rutor-software",
+  label: "RuTor",
+  groups: ["Software"],
+  homepage: "https://rutor.info",
+  reportsHealth: true,
+  search: (query, opts = {}) =>
+    searchInCategories(query, SOFTWARE_CATEGORIES, "rutor-software", opts),
 };
